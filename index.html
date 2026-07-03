@@ -1,0 +1,1102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1">&lt;title&gt;Lumbermen Pitch Tracker&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--navy:#0f2545; --navy-deep:#0a1a33; --navy-line:#22406b;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--red:#c8102e; --red-deep:#9b0c23;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--paper:#eef1f5; --card:#ffffff; --ink:#14202e; --muted:#5d6b7d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--ok:#1f8f4e; --ok-soft:#e6f4ec;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--warn:#e08a00; --warn-soft:#fdf1dd;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--rest:#c8102e; --rest-soft:#fdeaed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--line:#dbe1ea;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--shadow:0 1px 3px rgba(15,37,69,.08),0 6px 18px rgba(15,37,69,.06);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html,body{margin:0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--ink); background:var(--paper);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-text-size-adjust:100%; padding-bottom:env(safe-area-inset-bottom);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---- Top bar ---- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:#fff; padding:14px 16px calc(14px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-top:calc(14px + env(safe-area-inset-top));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom:4px solid var(--red);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.brandrow{display:flex;align-items:center;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.logo{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:44px;height:44px;flex:none;border-radius:9px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--red);display:grid;place-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.logo svg{width:26px;height:26px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.brandtext h1{margin:0;font-size:17px;font-weight:800;letter-spacing:.4px;line-height:1.05}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.brandtext p{margin:2px 0 0;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#a9bcd8;font-weight:700}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.asof{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:12px;background:rgba(255,255,255,.07);border:1px solid var(--navy-line);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.asof label{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#a9bcd8;font-weight:700}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.asof input[type=datetime-local]{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex:1;min-width:160px;background:#fff;border:none;border-radius:7px;padding:8px 9px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:14px;color:var(--ink);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.asof .mini{background:transparent;border:1px solid var(--navy-line);color:#cfe0f7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:7px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.asof .mini:active{background:rgba(255,255,255,.12)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>main{max-width:760px;margin:0 auto;padding:16px 14px 40px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section-label{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;align-items:center;gap:10px;margin:22px 2px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:800;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section-label::after{content:"";flex:1;height:1px;background:var(--line)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section-label:first-of-type{margin-top:4px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---- Availability board ---- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.board{display:grid;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.empty{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--card);border:1px dashed var(--line);border-radius:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:26px 18px;text-align:center;color:var(--muted);font-size:14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pcard{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--card);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-left:6px solid var(--line);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pcard.ok{border-left-color:var(--ok)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pcard.rest{border-left-color:var(--rest)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pcard-head{display:flex;align-items:center;gap:12px;padding:13px 14px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.jersey{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:38px;height:38px;flex:none;border-radius:8px;background:var(--navy);color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pname{flex:1;min-width:0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pname .n{font-size:16px;font-weight:800;line-height:1.1}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pname .sub{font-size:12px;color:var(--muted);margin-top:2px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pill{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex:none;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:6px 10px;border-radius:999px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pill.ok{background:var(--ok-soft);color:var(--ok)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pill.rest{background:var(--rest-soft);color:var(--rest)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.status-line{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:0 14px 12px;font-size:14px;line-height:1.35;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.status-line .big{font-size:15px;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.status-line .why{color:var(--muted);font-size:12.5px;margin-top:3px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.countdown{font-weight:800;color:var(--rest)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.meter-wrap{padding:0 14px 13px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.meter-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);margin-bottom:5px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.meter-top b{color:var(--ink);font-size:14px;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.meter{height:8px;background:#e9edf3;border-radius:999px;overflow:hidden}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.meter i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .25s}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.meter i.warn{background:var(--warn)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.meter i.over{background:var(--red)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cardflag{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0 14px 13px;background:var(--warn-soft);border:1px solid #f0d9a8;color:#7a5200;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:12px;font-weight:700;border-radius:8px;padding:8px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cardflag.over{background:var(--rest-soft);border-color:#f2b8c2;color:var(--red-deep)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cardbtns{display:flex;border-top:1px solid var(--line)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cardbtns button{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex:1;background:none;border:none;padding:11px;font-size:13px;font-weight:700;color:var(--navy);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:pointer;border-right:1px solid var(--line);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cardbtns button:last-child{border-right:none;color:var(--red)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cardbtns button:active{background:#f4f6f9}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---- Panels / forms ---- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.panel{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:14px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field{margin-bottom:11px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field:last-child{margin-bottom:0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field label{display:block;font-size:12px;font-weight:800;color:var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:.4px;margin-bottom:5px;text-transform:uppercase}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field input,.field select{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:100%;border:1.5px solid var(--line);border-radius:9px;padding:11px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:16px;color:var(--ink);background:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.field input:focus,.field select:focus{outline:none;border-color:var(--navy)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.row2{display:flex;gap:10px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.row2&gt;.field{flex:1;margin-bottom:11px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.check{display:flex;align-items:flex-start;gap:9px;background:#f5f7fa;border:1px solid var(--line);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:9px;padding:11px 12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.check input{width:20px;height:20px;margin-top:1px;flex:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.check span{font-size:13px;line-height:1.3;color:var(--ink)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.check span small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:4px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:#f8fafc;line-height:1.4;display:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview.show{display:block}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview b{color:var(--navy)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview .r{font-weight:800}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:100%;border:none;border-radius:10px;padding:14px;font-size:16px;font-weight:800;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:.3px;cursor:pointer;margin-top:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-red{background:var(--red);color:#fff}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-red:active{background:var(--red-deep)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-navy{background:var(--navy);color:#fff}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-navy:active{background:var(--navy-deep)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);margin-top:0}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.addrow{display:flex;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.addrow input{flex:1}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.addrow .jn{max-width:78px;flex:none}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---- Roster / log lists ---- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.list{background:var(--card);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li{display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--line)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li:last-child{border-bottom:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li .tag{width:30px;height:30px;flex:none;border-radius:7px;background:var(--navy);color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:grid;place-items:center;font-size:12px;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li .main{flex:1;min-width:0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li .main .t{font-size:14px;font-weight:700}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li .main .d{font-size:12px;color:var(--muted);margin-top:1px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li .p{font-size:15px;font-weight:800;color:var(--navy)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li .p small{font-size:11px;color:var(--muted);font-weight:600;display:block;text-align:right}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li .x{background:none;border:none;color:var(--muted);font-size:22px;line-height:1;padding:2px 4px;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li .x:active{color:var(--red)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.li .badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:2px 6px;border-radius:5px;background:var(--rest-soft);color:var(--red-deep)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---- Rules + data ---- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>details.rules{background:var(--card);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>details.rules&gt;summary{list-style:none;padding:13px 14px;font-size:14px;font-weight:800;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>details.rules&gt;summary::-webkit-details-marker{display:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>details.rules&gt;summary::after{content:"+";font-size:20px;color:var(--muted)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>details.rules[open]&gt;summary::after{content:"–"}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rules-body{padding:0 14px 14px;font-size:13px;line-height:1.5;color:var(--ink)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rtable{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:13px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rtable th,.rtable td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rtable th{background:#f4f6f9;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rtable td:last-child,.rtable th:last-child{text-align:right;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rnote{color:var(--muted);font-size:12.5px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rnote b{color:var(--ink)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.datarow{display:flex;gap:8px;margin-top:10px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.datarow button{flex:1;font-size:13px;padding:11px;border-radius:9px;border:1.5px solid var(--line);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:#fff;color:var(--navy);font-weight:700;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.datarow button:active{background:#f4f6f9}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:22px;line-height:1.5}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;font-weight:600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---- Live pitch counter ---- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-start{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:12px;display:flex;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-start select{flex:1;border:1.5px solid var(--line);border-radius:9px;padding:12px;font-size:16px;background:#fff;color:var(--ink)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-start button{flex:none;border:none;border-radius:9px;background:var(--red);color:#fff;font-weight:800;font-size:15px;padding:0 20px;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-start button:active{background:var(--red-deep)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-start.empty{color:var(--muted);font-size:14px;align-items:center;justify-content:center;padding:22px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-card{background:linear-gradient(180deg,var(--navy),var(--navy-deep));border-radius:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow:0 10px 30px rgba(10,26,51,.28);border:1px solid var(--navy-line);overflow:hidden;color:#fff}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-head{display:flex;align-items:center;gap:11px;padding:13px 14px 2px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-head .jersey{background:var(--red)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-head .who{flex:1;min-width:0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-head .who .ey{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#ff9db0;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-head .who .nm{font-size:17px;font-weight:800;line-height:1.1;margin-top:1px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-head .since{font-size:11px;color:#9fb6d6;text-align:right;line-height:1.3}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-count{text-align:center;padding:2px 0 0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-count .big{font-size:86px;font-weight:800;line-height:1;letter-spacing:-3px;font-variant-numeric:tabular-nums}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-count .lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9fb6d6;font-weight:700;margin-top:-2px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-preview{text-align:center;font-size:13.5px;color:#cfe0f7;padding:8px 16px 2px;line-height:1.4;min-height:20px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-preview b{color:#fff}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-preview .r{color:#ffd7de;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tap{display:block;width:calc(100% - 28px);margin:12px 14px 0;padding:28px 20px;border:none;border-radius:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--red);color:#fff;font-size:22px;font-weight:800;letter-spacing:.5px;cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tap:active{background:var(--red-deep);transform:scale(.985)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.taprow{display:flex;gap:10px;margin:12px 14px 0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.taprow .tap2{flex:1;border:none;border-radius:14px;padding:24px 12px;font-size:20px;font-weight:800;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:.4px;cursor:pointer;color:#fff;user-select:none;-webkit-user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;gap:3px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.taprow .tap2 .c{font-size:13px;font-weight:700;opacity:.85;font-variant-numeric:tabular-nums}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.taprow .strike{background:var(--ok)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.taprow .strike:active{background:#166e3b;transform:scale(.98)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.taprow .ball{background:#3d6fb4}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.taprow .ball:active{background:#2d568e;transform:scale(.98)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-split{text-align:center;font-size:13px;color:#9fb6d6;padding:6px 0 0;font-weight:700;letter-spacing:.3px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-split b{color:#fff}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-meter{padding:12px 16px 4px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-meter .top{display:flex;justify-content:space-between;font-size:12px;color:#9fb6d6;margin-bottom:5px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-meter .top b{color:#fff;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-meter .bar{height:8px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-meter .bar i{display:block;height:100%;background:#3fd07f;border-radius:999px;transition:width .2s}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-meter .bar i.warn{background:#ffbf47}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-meter .bar i.over{background:#ff5d73}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-flag{margin:10px 16px 0;font-size:12.5px;font-weight:700;border-radius:8px;padding:9px 11px;display:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-flag.show{display:block}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-flag.warn{background:rgba(255,191,71,.16);color:#ffd98a}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-flag.over{background:rgba(255,93,115,.18);color:#ffc2cc}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-row{display:flex;gap:10px;padding:12px 14px 0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-row .undo{flex:1;background:rgba(255,255,255,.08);border:1px solid var(--navy-line);color:#cfe0f7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-row .undo:active{background:rgba(255,255,255,.16)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-actions{display:flex;gap:10px;padding:12px 14px 14px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-actions .end{flex:2;background:var(--ok);color:#fff;border:none;border-radius:10px;padding:15px;font-size:16px;font-weight:800;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-actions .end:active{background:#166e3b}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-actions .cancel{flex:1;background:transparent;border:1px solid var(--navy-line);color:#9fb6d6;border-radius:10px;padding:15px;font-size:14px;font-weight:700;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.live-actions .cancel:active{background:rgba(255,255,255,.08)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pcard.live{border-left-color:var(--red)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pill.live{background:var(--rest-soft);color:var(--red)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media print{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.asof,.cardbtns,.datarow,form,.addrow,.btn,details.rules,.foot,.sync{display:none!important}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pcard,.list,.panel{box-shadow:none;border:1px solid #ccc}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{background:#fff}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sync{display:flex;align-items:center;gap:6px;flex:none;background:rgba(255,255,255,.08);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid var(--navy-line);border-radius:999px;padding:5px 10px;font-size:10.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#cfe0f7;align-self:flex-start}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sync .dot{width:8px;height:8px;border-radius:50%;background:#8aa2c4;flex:none;transition:background .3s}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sync.ok .dot{background:#3fd07f}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sync.off .dot{background:#ffbf47}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sync.err .dot{background:#ff5d73}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#setupOverlay{position:fixed;inset:0;background:rgba(10,26,51,.96);color:#fff;z-index:100;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:none;align-items:center;justify-content:center;padding:24px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#setupOverlay.show{display:flex}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#setupOverlay .box{max-width:460px;background:var(--navy);border:1px solid var(--navy-line);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:14px;padding:22px;line-height:1.5}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#setupOverlay h2{margin:0 0 10px;font-size:18px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#setupOverlay p{margin:0 0 10px;font-size:14px;color:#cfe0f7}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#setupOverlay code{background:rgba(255,255,255,.1);padding:2px 6px;border-radius:5px;font-size:12.5px}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="brandrow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="logo" aria-hidden="true"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M4 20 L20 4"/&gt;&lt;path d="M4 20 L8 20"/&gt;&lt;path d="M4 20 L4 16"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;circle cx="17" cy="7" r="2.4" fill="#fff" stroke="none"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="brandtext"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Pitch Count &amp;amp; Rest Tracker&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;CDA Lumbermen &amp;middot; 2026&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sync" id="sync"&gt;&lt;span class="dot"&gt;&lt;/span&gt;&lt;span id="syncText"&gt;Connecting&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="asof"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label for="asof"&gt;Checking as of&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="datetime-local" id="asof"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="mini" id="nowBtn"&gt;Now&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Live game&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="live"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Availability&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="board" class="board"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Log or backfill an outing&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.4"&gt;Use this for past games. Set any date and time and it counts toward rest and the three-day rule right away.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;form id="outingForm" autocomplete="off"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="oPitcher"&gt;Pitcher&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="oPitcher" required&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label for="oPitches"&gt;Pitches thrown&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="number" id="oPitches" inputmode="numeric" min="1" max="300" placeholder="e.g. 52" required&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label for="oStrikes"&gt;Strikes &lt;span style="text-transform:none;font-weight:600"&gt;(optional)&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="number" id="oStrikes" inputmode="numeric" min="0" max="300" placeholder="e.g. 34"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label for="oWhen"&gt;Date &amp;amp; time thrown&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="datetime-local" id="oWhen" required&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label class="check"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="checkbox" id="oReentry"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;Counted as two appearances</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;small&gt;Check if he left the mound and returned as pitcher in the same game.&lt;/small&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="preview" class="preview"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button type="submit" class="btn btn-red"&gt;Save outing&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Roster&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="addrow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="number" id="newNum" class="jn num" inputmode="numeric" placeholder="#" min="0" max="99"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="text" id="newName" placeholder="Add pitcher name"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-navy" style="margin:0;width:auto;padding:0 18px" id="addPitcher"&gt;Add&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-ghost" style="margin-top:10px;width:100%" id="loadRoster"&gt;Load 2026 team roster&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="roster" class="list" style="margin-top:12px"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Outing history&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="history" class="list"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-label"&gt;Rules &amp;amp; data&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;details class="rules"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;summary&gt;2026 pitching rules (A / AA / AAA)&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="rules-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style="margin:2px 0 8px"&gt;&lt;b&gt;Daily maximum: 105 pitches.&lt;/b&gt; Required rest after an outing:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;table class="rtable"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Pitches in a day&lt;/th&gt;&lt;th&gt;Rest required&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;td&gt;1&amp;ndash;30&lt;/td&gt;&lt;td&gt;0 days&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;td&gt;31&amp;ndash;45&lt;/td&gt;&lt;td&gt;1 day&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;td&gt;46&amp;ndash;60&lt;/td&gt;&lt;td&gt;2 days&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;td&gt;61&amp;ndash;80&lt;/td&gt;&lt;td&gt;3 days&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;td&gt;81+&lt;/td&gt;&lt;td&gt;4 days&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="rnote"&gt;&lt;b&gt;Rest is 24 hours per day.&lt;/b&gt; A pitcher who throws 46&amp;ndash;60 pitches at 6:00 PM Saturday is eligible again at 6:00 PM Monday.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="rnote" style="margin-top:8px"&gt;&lt;b&gt;Two appearances in three consecutive days.&lt;/b&gt; A pitcher may make at most two appearances across any three straight days. Leaving and returning as pitcher in one game counts as two appearances.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="rnote" style="margin-top:8px"&gt;This tool reports whichever limit clears later. It's a planning aid, not the scorebook. Confirm counts against your official pitch log.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/details&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="datarow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="printBtn"&gt;Print / PDF&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="exportBtn"&gt;Export&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="importBtn"&gt;Import&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="clearBtn"&gt;Clear&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;input type="file" id="importFile" accept="application/json" style="display:none"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="foot"&gt;Synced across your devices through Firebase. Add it to your Home Screen for one-tap dugout access.&lt;br&gt;CDA Lumbermen 16U&lt;/p&gt;</p>
+<p class="p1">&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="setupOverlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Almost there&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;This app needs your Firebase settings to sync across devices. Open the file and paste your project's config into the &lt;code&gt;firebaseConfig&lt;/code&gt; block near the top of the script, then reload.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Full step-by-step instructions came with the app.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="toast" id="toast"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script type="module"&gt;</p>
+<p class="p1">/* =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>FIREBASE CONFIG<span class="Apple-converted-space">  </span>——<span class="Apple-converted-space">  </span>PASTE YOUR PROJECT SETTINGS HERE</p>
+<p class="p1"><span class="Apple-converted-space">   </span>In the Firebase console: Project settings &gt; General &gt; Your apps &gt; Web app.</p>
+<p class="p1"><span class="Apple-converted-space">   </span>Copy the firebaseConfig object it shows you and replace the one below.</p>
+<p class="p1"><span class="Apple-converted-space">   </span>========================================================================= */</p>
+<p class="p1">c// Import the functions you need from the SDKs you need</p>
+<p class="p1">import { initializeApp } from "firebase/app";</p>
+<p class="p1">import { getAnalytics } from "firebase/analytics";</p>
+<p class="p1">// TODO: Add SDKs for Firebase products that you want to use</p>
+<p class="p1">// https://firebase.google.com/docs/web/setup#available-libraries</p>
+<p class="p2"><br></p>
+<p class="p1">// Your web app's Firebase configuration</p>
+<p class="p1">// For Firebase JS SDK v7.20.0 and later, measurementId is optional</p>
+<p class="p1">const firebaseConfig = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>apiKey: "AIzaSyA0zFQupgtu-0_qDnn8LCinq_jJFmS4Odw",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>authDomain: "lums-16u-pitch-rest-tracker.firebaseapp.com",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>projectId: "lums-16u-pitch-rest-tracker",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>storageBucket: "lums-16u-pitch-rest-tracker.firebasestorage.app",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>messagingSenderId: "1081656230764",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>appId: "1:1081656230764:web:8061aac2668b483bc9e949",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>measurementId: "G-Y6X85STF6F"</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// Initialize Firebase</p>
+<p class="p1">const app = initializeApp(firebaseConfig);</p>
+<p class="p1">const analytics = getAnalytics(app);</p>
+<p class="p1">// All your devices that use this same config + team code share the same data.</p>
+<p class="p1">const TEAM_ID = "cda-lumbermen-2026";</p>
+<p class="p1">/* ========================================================================= */</p>
+<p class="p2"><br></p>
+<p class="p1">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";</p>
+<p class="p1">import { getAuth, signInAnonymously, onAuthStateChanged }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";</p>
+<p class="p1">import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>collection, doc, getDoc, setDoc, addDoc, deleteDoc, onSnapshot, writeBatch, query, where, getDocs, serverTimestamp }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";</p>
+<p class="p2"><br></p>
+<p class="p1">const DAY = 86400000;</p>
+<p class="p1">const K_S = "lumbermen_active_v1"; <span class="Apple-converted-space">  </span>// live session stays on THIS device</p>
+<p class="p1">const K_SEED = "lumbermen_seeded_v1";</p>
+<p class="p1">const DEFAULT_ROSTER = ["Kole Rodda","Caleb Brumbach","Trent Lilyquist","Blake Anderson","Kado Miller","Noah Kotzin","Kyle Everson","Noah Childress","Chris Craig","Kovack Dolan","Marshall Johnson","Maddix Witten"];</p>
+<p class="p2"><br></p>
+<p class="p1">let pitchers = []; <span class="Apple-converted-space">              </span>// filled from Firestore</p>
+<p class="p1">let outings<span class="Apple-converted-space">  </span>= []; <span class="Apple-converted-space">              </span>// filled from Firestore</p>
+<p class="p1">let active <span class="Apple-converted-space">  </span>= loadObj(K_S); <span class="Apple-converted-space">    </span>// {pitcherId, strikes, balls, hist, startedAt} or null</p>
+<p class="p1">let asOf = new Date();</p>
+<p class="p1">let db=null, ready=false;</p>
+<p class="p2"><br></p>
+<p class="p1">function loadObj(k){ try{ const v = JSON.parse(localStorage.getItem(k)); return (v &amp;&amp; typeof v==="object")?v:null; }catch(e){ return null; } }</p>
+<p class="p1">function saveActive(){ try{ active? localStorage.setItem(K_S, JSON.stringify(active)) : localStorage.removeItem(K_S); }catch(e){} }</p>
+<p class="p1">function nameOf(pid){ const p=pitchers.find(x=&gt;x.id===pid); return p? ((p.num!=null&amp;&amp;p.num!==""?"#"+p.num+" ":"")+p.name) : "Pitcher"; }</p>
+<p class="p1">function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Firestore paths ---------- */</p>
+<p class="p1">const pitchersCol = () =&gt; collection(db,"teams",TEAM_ID,"pitchers");</p>
+<p class="p1">const outingsCol<span class="Apple-converted-space">  </span>= () =&gt; collection(db,"teams",TEAM_ID,"outings");</p>
+<p class="p1">const pitcherDoc<span class="Apple-converted-space">  </span>= (id) =&gt; doc(db,"teams",TEAM_ID,"pitchers",id);</p>
+<p class="p1">const outingDoc <span class="Apple-converted-space">  </span>= (id) =&gt; doc(db,"teams",TEAM_ID,"outings",id);</p>
+<p class="p2"><br></p>
+<p class="p1">function setSync(state, text){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el=document.getElementById("sync"); const t=document.getElementById("syncText");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.className="sync "+(state||""); t.textContent=text;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Boot ---------- */</p>
+<p class="p1">function bootFirebase(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(String(firebaseConfig.apiKey).indexOf("PASTE")===0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("setupOverlay").classList.add("show");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setSync("err","Setup needed");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const app = initializeApp(firebaseConfig);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const auth = getAuth(app);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setSync("", "Connecting");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>signInAnonymously(auth).catch(err=&gt;{ setSync("err","Auth error"); console.error(err); });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>onAuthStateChanged(auth, user=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!user) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startListeners();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ensureSeed().catch(e=&gt;console.error(e));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.addEventListener("online", updateOnline);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.addEventListener("offline", updateOnline);</p>
+<p class="p1">}</p>
+<p class="p1">function updateOnline(){ if(ready) setSync(navigator.onLine?"ok":"off", navigator.onLine?"Synced":"Offline"); }</p>
+<p class="p2"><br></p>
+<p class="p1">function startListeners(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>onSnapshot(pitchersCol(), snap=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pitchers = snap.docs.map(d=&gt;({ id:d.id, name:d.data().name, num:(d.data().num??null) }));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ready=true; updateOnline(); render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, err=&gt;{ setSync("err","Sync error"); console.error(err); });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>onSnapshot(outingsCol(), snap=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>outings = snap.docs.map(d=&gt;{ const x=d.data(); return { id:d.id, pitcherId:x.pitcherId, pitches:x.pitches,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>strikes:(x.strikes??null), when:x.when, reentry:!!x.reentry }; });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ready=true; updateOnline(); render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, err=&gt;{ setSync("err","Sync error"); console.error(err); });</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">async function ensureSeed(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const seedRef = doc(db,"teams",TEAM_ID,"meta","seed");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const snap = await getDoc(seedRef);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(snap.exists()) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const batch = writeBatch(db);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>DEFAULT_ROSTER.forEach(n=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const id = "seed-"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>batch.set(pitcherDoc(id), { name:n, num:null });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>batch.set(seedRef, { done:true });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>await batch.commit();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){ console.error("seed",e); }</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Rest &amp; appearance logic ---------- */</p>
+<p class="p1">function restDays(p){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(p&lt;=0) return 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(p&lt;=30) return 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(p&lt;=45) return 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(p&lt;=60) return 2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(p&lt;=80) return 3;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return 4;</p>
+<p class="p1">}</p>
+<p class="p1">function dateKey(d){ // local YYYY-MM-DD</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");</p>
+<p class="p1">}</p>
+<p class="p1">function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0,0,0,0); }</p>
+<p class="p2"><br></p>
+<p class="p1">// Compute status for one pitcher as of the reference time.</p>
+<p class="p1">function computeStatus(pid, ref){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mine = outings.filter(o=&gt;o.pitcherId===pid).map(o=&gt;({...o, t:new Date(o.when)}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const refDay = startOfDay(ref);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Rest constraint (grouped by calendar day) ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const byDay = {};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(const o of mine){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const key = dateKey(o.t);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!byDay[key]) byDay[key] = {pitches:0, last:o.t, apps:0};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>byDay[key].pitches += o.pitches;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>byDay[key].apps<span class="Apple-converted-space">    </span>+= (o.reentry?2:1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(o.t &gt; byDay[key].last) byDay[key].last = o.t;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let restEligible = null;<span class="Apple-converted-space">      </span>// Date the arm clears the rest rule</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let governingDay = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(const key in byDay){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const g = byDay[key];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rd = restDays(g.pitches);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const clear = new Date(g.last.getTime() + rd*DAY);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!restEligible || clear &gt; restEligible){ restEligible = clear; governingDay = {key, ...g, rd}; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Appearance constraint (&lt;=2 in any 3 consecutive days) ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const appsByDay = {};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(const o of mine){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const key = dateKey(o.t);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>appsByDay[key] = (appsByDay[key]||0) + (o.reentry?2:1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const appsOn = d =&gt; appsByDay[dateKey(d)] || 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// earliest day &gt;= refDay where a NEW appearance keeps every 3-day window &lt;= 2</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let appDay = new Date(refDay);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let found = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;60;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dm2 = new Date(appDay.getTime()-2*DAY);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dm1 = new Date(appDay.getTime()-1*DAY);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(appsOn(dm2)+appsOn(dm1)+appsOn(appDay) &lt;= 1){ found = new Date(appDay); break; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>appDay = new Date(appDay.getTime()+DAY);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const appEligibleDay = found || new Date(refDay);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Combine ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const restOK = !restEligible || restEligible &lt;= ref;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const appOK<span class="Apple-converted-space">  </span>= startOfDay(appEligibleDay) &lt;= refDay;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const available = restOK &amp;&amp; appOK;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Overall return moment = later of the two</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let overall = restEligible ? new Date(restEligible) : new Date(ref);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(startOfDay(appEligibleDay) &gt; overall) overall = startOfDay(appEligibleDay);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Which rule is binding when resting?</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let binding = "rest";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!appOK &amp;&amp; (appOK===false)){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// appearance blocks; compare which pushes later</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(startOfDay(appEligibleDay) &gt; (restEligible||new Date(0))) binding = "appearance";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(restOK &amp;&amp; !appOK) binding = "appearance";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Today's (ref-day) pitch total &amp; appearances</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const todayTotal = byDay[dateKey(ref)] ? byDay[dateKey(ref)].pitches : 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const todayApps<span class="Apple-converted-space">  </span>= appsByDay[dateKey(ref)] || 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Last outing</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let last = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(const o of mine){ if(!last || o.t&gt;last.t) last=o; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return {available, overall, restEligible, governingDay, appEligibleDay,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>restOK, appOK, binding, todayTotal, todayApps, last, count:mine.length};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Formatting ---------- */</p>
+<p class="p1">function fmtDateTime(d){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const opt={weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return d.toLocaleString(undefined,opt);</p>
+<p class="p1">}</p>
+<p class="p1">function fmtDay(d){ return d.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}); }</p>
+<p class="p1">function fmtShort(d){ return d.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}); }</p>
+<p class="p1">function toLocalInput(d){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const off=d.getTimezoneOffset();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return new Date(d.getTime()-off*60000).toISOString().slice(0,16);</p>
+<p class="p1">}</p>
+<p class="p1">function relDay(target, ref){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const a=startOfDay(target), b=startOfDay(ref);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const diff=Math.round((a-b)/DAY);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(diff&lt;=0) return "today";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(diff===1) return "tomorrow";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return "in "+diff+" days";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Render ---------- */</p>
+<p class="p1">function render(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderLive();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderPitcherSelect();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderRoster();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderHistory();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Live pitch counter ---------- */</p>
+<p class="p1">let wakeLock = null;</p>
+<p class="p1">async function requestWake(){ try{ if("wakeLock" in navigator){ wakeLock = await navigator.wakeLock.request("screen"); } }catch(e){} }</p>
+<p class="p1">function releaseWake(){ try{ if(wakeLock){ wakeLock.release(); wakeLock=null; } }catch(e){} }</p>
+<p class="p1">document.addEventListener("visibilitychange",()=&gt;{ if(active &amp;&amp; document.visibilityState==="visible" &amp;&amp; !wakeLock) requestWake(); });</p>
+<p class="p1">function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){} }</p>
+<p class="p1">function scrollLive(){ document.getElementById("live").scrollIntoView({behavior:"smooth",block:"start"}); }</p>
+<p class="p2"><br></p>
+<p class="p1">function sessCount(a){ return (a?a.strikes:0)+(a?a.balls:0); }</p>
+<p class="p1">function migrateActive(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(active &amp;&amp; active.strikes===undefined){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const c = active.count||0; <span class="Apple-converted-space">  </span>// old single-count session -&gt; treat prior taps as balls</p>
+<p class="p1"><span class="Apple-converted-space">    </span>active = { pitcherId:active.pitcherId, strikes:0, balls:c, hist:Array(c).fill("B"), startedAt:active.startedAt||new Date().toISOString() };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveActive();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function startSession(pid){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(active){ toast("Finish the current outing first"); scrollLive(); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>active = { pitcherId:pid, strikes:0, balls:0, hist:[], startedAt:new Date().toISOString() };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveActive(); requestWake(); render(); scrollLive();</p>
+<p class="p1">}</p>
+<p class="p1">function tapStrike(){ if(!active) return; active.strikes++; active.hist.push("S"); saveActive(); buzz(); refreshLive(); }</p>
+<p class="p1">function tapBall(){ if(!active) return; active.balls++; active.hist.push("B"); saveActive(); buzz(); refreshLive(); }</p>
+<p class="p1">function undoPitch(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!active || active.hist.length===0) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const last = active.hist.pop();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(last==="S") active.strikes=Math.max(0,active.strikes-1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else active.balls=Math.max(0,active.balls-1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveActive(); refreshLive();</p>
+<p class="p1">}</p>
+<p class="p1">function endOuting(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!active) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c = sessCount(active), st = active.strikes, nm = nameOf(active.pitcherId), pid = active.pitcherId;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c&lt;=0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!confirm("End with 0 pitches? Nothing will be logged.")) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>active=null; saveActive(); releaseWake(); render(); toast("Count canceled");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// clear the live session locally first so the UI updates instantly</p>
+<p class="p1"><span class="Apple-converted-space">  </span>active=null; saveActive(); releaseWake(); render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>addDoc(outingsCol(), { pitcherId:pid, pitches:c, strikes:st, when:new Date().toISOString(), reentry:false })</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.then(()=&gt;toast(nm+" logged: "+c+" pitches"))</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.catch(e=&gt;{ toast("Saved offline, will sync"); console.error(e); });</p>
+<p class="p1">}</p>
+<p class="p1">function cancelSession(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!active) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c=sessCount(active);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(c&gt;0 &amp;&amp; !confirm("Discard this count without logging? "+c+" pitches will be lost.")) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>active=null; saveActive(); releaseWake(); render(); toast("Count canceled");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderLive(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el = document.getElementById("live");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!active){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(pitchers.length===0){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.innerHTML = '&lt;div class="live-start empty"&gt;Add a pitcher below, then start a live count here when they take the mound.&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let opts='';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pitchers.slice().sort((a,b)=&gt;(a.num||999)-(b.num||999)).forEach(p=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opts += '&lt;option value="'+p.id+'"&gt;'+(p.num!=null&amp;&amp;p.num!==""?"#"+p.num+" ":"")+escapeHtml(p.name)+'&lt;/option&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.innerHTML = '&lt;div class="live-start"&gt;&lt;select id="liveSel"&gt;'+opts+'&lt;/select&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ '&lt;button id="liveStartBtn"&gt;Start count&lt;/button&gt;&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("liveStartBtn").onclick=()=&gt;startSession(document.getElementById("liveSel").value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const p = pitchers.find(x=&gt;x.id===active.pitcherId);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const jersey = p &amp;&amp; p.num!=null &amp;&amp; p.num!=="" ? p.num : (p?(p.name.trim()[0]||"?").toUpperCase():"?");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const since = new Date(active.startedAt).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.innerHTML =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>'&lt;div class="live-card"&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;div class="live-head"&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ '&lt;div class="jersey num"&gt;'+jersey+'&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ '&lt;div class="who"&gt;&lt;div class="ey"&gt;On the mound&lt;/div&gt;&lt;div class="nm"&gt;'+escapeHtml(p?p.name:"Pitcher")+'&lt;/div&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ '&lt;div class="since"&gt;since&lt;br&gt;'+since+'&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;div class="live-count"&gt;&lt;div class="big num" id="liveCount"&gt;'+sessCount(active)+'&lt;/div&gt;&lt;div class="lbl"&gt;total pitches&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;div class="live-split" id="liveSplit"&gt;&lt;/div&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;div class="live-preview" id="livePreview"&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;div class="taprow"&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;button class="tap2 strike" id="strikeBtn"&gt;Strike&lt;span class="c" id="strikeC"&gt;0&lt;/span&gt;&lt;/button&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;button class="tap2 ball" id="ballBtn"&gt;Ball&lt;span class="c" id="ballC"&gt;0&lt;/span&gt;&lt;/button&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ '&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;div class="live-meter"&gt;&lt;div class="top"&gt;&lt;span&gt;Today total&lt;/span&gt;&lt;b class="num" id="liveMeterVal"&gt;0 / 105&lt;/b&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;div class="bar"&gt;&lt;i id="liveMeterBar" style="width:0%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;div class="live-flag" id="liveFlag"&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;div class="live-row"&gt;&lt;button class="undo" id="undoBtn"&gt;&amp;minus; Undo last pitch&lt;/button&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;div class="live-actions"&gt;&lt;button class="end" id="endBtn"&gt;End outing &amp;amp; log&lt;/button&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;button class="cancel" id="cancelBtn"&gt;Cancel&lt;/button&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+ '&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("strikeBtn").onclick=tapStrike;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("ballBtn").onclick=tapBall;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("undoBtn").onclick=undoPitch;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("endBtn").onclick=endOuting;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("cancelBtn").onclick=cancelSession;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>refreshLive();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function refreshLive(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!active) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pid = active.pitcherId;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const count = sessCount(active);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cEl=document.getElementById("liveCount"); if(cEl) cEl.textContent=count;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sC=document.getElementById("strikeC"); if(sC) sC.textContent=active.strikes;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bC=document.getElementById("ballC"); if(bC) bC.textContent=active.balls;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sp=document.getElementById("liveSplit");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(sp){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(count&gt;0){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pctK=Math.round(active.strikes/count*100);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sp.innerHTML='&lt;b&gt;'+active.strikes+'&lt;/b&gt; strikes &amp;middot; &lt;b&gt;'+active.balls+'&lt;/b&gt; balls &amp;middot; &lt;b&gt;'+pctK+'%&lt;/b&gt; strikes';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else sp.innerHTML='&amp;nbsp;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const loggedToday = outings.filter(o=&gt;o.pitcherId===pid &amp;&amp; dateKey(new Date(o.when))===dateKey(now))</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>.reduce((s,o)=&gt;s+o.pitches,0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dayTotal = loggedToday + count;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rd = restDays(dayTotal);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// simulate ending now to get the true back time (rest + appearance rules)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const real = outings;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>outings = real.concat([{id:"__live", pitcherId:pid, pitches:count, when:now.toISOString(), reentry:false}]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s = computeStatus(pid, now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>outings = real;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pv=document.getElementById("livePreview");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(pv){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(count===0){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pv.innerHTML='Tap &lt;b&gt;Strike&lt;/b&gt; or &lt;b&gt;Ball&lt;/b&gt; for every pitch.';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const backTxt = s.binding==="appearance"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? fmtDay(s.overall)+' (two-appearance rule)'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: fmtDay(s.overall)+' at '+s.overall.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pv.innerHTML = 'If pulled now: &lt;span class="r"&gt;'+rd+' day'+(rd===1?"":"s")+' rest&lt;/span&gt; &amp;rarr; back &lt;b&gt;'+backTxt+'&lt;/b&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pct=Math.min(100,Math.round(dayTotal/105*100));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bar=document.getElementById("liveMeterBar");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const val=document.getElementById("liveMeterVal");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(bar){ bar.style.width=pct+"%"; bar.className = dayTotal&gt;=105?"over":(dayTotal&gt;=81?"warn":""); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(val){ val.textContent=dayTotal+" / 105"; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const flag=document.getElementById("liveFlag");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(flag){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let cls="",msg="";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(dayTotal&gt;105){ cls="over"; msg="Over the 105 daily maximum by "+(dayTotal-105)+". He is done for the day."; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(dayTotal===105){ cls="over"; msg="At the 105 daily maximum. He is done for the day."; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(dayTotal&gt;=96){ cls="warn"; msg=(105-dayTotal)+" pitches left before the 105 daily max."; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(dayTotal&gt;=81){ cls="warn"; msg="Past 80 pitches. This outing requires 4 days rest."; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(msg){ flag.textContent=msg; flag.className="live-flag show "+cls; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else { flag.className="live-flag"; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderBoard(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const board = document.getElementById("board");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>board.innerHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(pitchers.length===0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>board.innerHTML='&lt;div class="empty"&gt;No pitchers yet. Add your staff under &lt;b&gt;Roster&lt;/b&gt; below, then log outings to see who\'s rested and ready.&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rows = pitchers.map(p=&gt;({p, s:computeStatus(p.id, asOf)}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// available first, then soonest back</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rows.sort((a,b)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(a.s.available!==b.s.available) return a.s.available? -1:1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!a.s.available) return a.s.overall - b.s.overall;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return (a.p.num||999)-(b.p.num||999);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(const {p,s} of rows){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const isLive = active &amp;&amp; active.pitcherId===p.id;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const card=document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.className="pcard "+(isLive?"live":(s.available?"ok":"rest"));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const jersey = p.num!=null &amp;&amp; p.num!=="" ? p.num : (p.name.trim()[0]||"?").toUpperCase();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let statusHTML;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(isLive){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusHTML = '&lt;div class="status-line"&gt;&lt;span class="big" style="color:var(--red)"&gt;On the mound now&lt;/span&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;div class="why"&gt;Counting live in the panel above. End the outing to update his rest.&lt;/div&gt;&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if(s.available){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusHTML = '&lt;div class="status-line"&gt;&lt;span class="big" style="color:var(--ok)"&gt;Ready to pitch&lt;/span&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;div class="why"&gt;'+(s.count?"Cleared all rest and appearance limits.":"No outings logged yet.")+'&lt;/div&gt;&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const back = s.overall;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ruleTxt = s.binding==="appearance"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? "Held by the two-appearances-in-three-days rule"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: (s.governingDay</p>
+<p class="p1"><span class="Apple-converted-space">            </span>? s.governingDay.pitches+" pitches on "+fmtDay(new Date(s.governingDay.last))+" &amp;rarr; "+s.governingDay.rd+" day"+(s.governingDay.rd===1?"":"s")+" rest"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>: "Rest required");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const showTime = s.binding!=="appearance"; // appearance rule is day-level</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusHTML = '&lt;div class="status-line"&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;span class="big"&gt;Back &lt;span class="countdown"&gt;'+relDay(back,asOf)+'&lt;/span&gt;&lt;/span&gt; '</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;span class="num" style="color:var(--muted)"&gt;&amp;middot; '+(showTime?fmtDateTime(back):fmtDay(back))+'&lt;/span&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;div class="why"&gt;'+ruleTxt+'&lt;/div&gt;&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// today meter</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pct = Math.min(100, Math.round(s.todayTotal/105*100));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let mcls=""; if(s.todayTotal&gt;=105) mcls="over"; else if(s.todayTotal&gt;=81) mcls="warn";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const meterHTML = '&lt;div class="meter-wrap"&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ '&lt;div class="meter-top"&gt;&lt;span&gt;Pitches on '+fmtDay(asOf)+'&lt;/span&gt;&lt;b class="num"&gt;'+s.todayTotal+' / 105&lt;/b&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ '&lt;div class="meter"&gt;&lt;i class="'+mcls+'" style="width:'+pct+'%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let flag="";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(s.todayTotal&gt;105) flag='&lt;div class="cardflag over"&gt;Over the 105 daily maximum by '+(s.todayTotal-105)+'.&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(s.todayTotal===105) flag='&lt;div class="cardflag over"&gt;At the 105 daily maximum &amp;mdash; done for the day.&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(s.todayApps&gt;=2) flag='&lt;div class="cardflag"&gt;Two appearances used on '+fmtDay(asOf)+'.&lt;/div&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let sub="No outings logged";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(s.last){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sub = s.last.pitches+" pitches";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(s.last.strikes!=null &amp;&amp; s.last.pitches&gt;0) sub += " ("+Math.round(s.last.strikes/s.last.pitches*100)+"% K)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sub += " &amp;middot; "+fmtShort(new Date(s.last.when));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.innerHTML =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'&lt;div class="pcard-head"&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+'&lt;div class="jersey num"&gt;'+jersey+'&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+'&lt;div class="pname"&gt;&lt;div class="n"&gt;'+escapeHtml(p.name)+'&lt;/div&gt;&lt;div class="sub"&gt;Last: '+sub+'&lt;/div&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+'&lt;div class="pill '+(isLive?"live":(s.available?"ok":"rest"))+'"&gt;'+(isLive?"On mound":(s.available?"Available":"Resting"))+'&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+'&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ statusHTML</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ meterHTML</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ flag</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+ '&lt;div class="cardbtns"&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ (isLive</p>
+<p class="p1"><span class="Apple-converted-space">            </span>? '&lt;button data-jump="1"&gt;Go to count&lt;/button&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>: '&lt;button data-start="'+p.id+'"&gt;Start count&lt;/button&gt;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+ '&lt;button data-del="'+p.id+'"&gt;Remove&lt;/button&gt;&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>board.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>board.querySelectorAll("[data-start]").forEach(b=&gt;b.onclick=()=&gt;startSession(b.dataset.start));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>board.querySelectorAll("[data-jump]").forEach(b=&gt;b.onclick=scrollLive);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>board.querySelectorAll("[data-del]").forEach(b=&gt;b.onclick=()=&gt;removePitcher(b.dataset.del));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderPitcherSelect(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sel=document.getElementById("oPitcher");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cur=sel.value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sel.innerHTML = pitchers.length? "" : '&lt;option value=""&gt;Add a pitcher first&lt;/option&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pitchers.slice().sort((a,b)=&gt;(a.num||999)-(b.num||999)).forEach(p=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const o=document.createElement("option");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>o.value=p.id; o.textContent=(p.num!=null&amp;&amp;p.num!==""?"#"+p.num+" ":"")+p.name;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sel.appendChild(o);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if([...sel.options].some(o=&gt;o.value===cur)) sel.value=cur;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderRoster(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el=document.getElementById("roster");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(pitchers.length===0){ el.innerHTML='&lt;div class="li"&gt;&lt;div class="main"&gt;&lt;div class="d"&gt;No pitchers added.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;'; return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.innerHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pitchers.slice().sort((a,b)=&gt;(a.num||999)-(b.num||999)).forEach(p=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const n = outings.filter(o=&gt;o.pitcherId===p.id).length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const li=document.createElement("div"); li.className="li";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>li.innerHTML='&lt;div class="tag num"&gt;'+(p.num!=null&amp;&amp;p.num!==""?p.num:(p.name.trim()[0]||"?").toUpperCase())+'&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+'&lt;div class="main"&gt;&lt;div class="t"&gt;'+escapeHtml(p.name)+'&lt;/div&gt;&lt;div class="d"&gt;'+n+' outing'+(n===1?"":"s")+' logged&lt;/div&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+'&lt;button class="x" data-del="'+p.id+'" aria-label="Remove"&gt;&amp;times;&lt;/button&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>li.querySelector(".x").onclick=()=&gt;removePitcher(p.id);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderHistory(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el=document.getElementById("history");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(outings.length===0){ el.innerHTML='&lt;div class="empty" style="box-shadow:none"&gt;No outings logged yet.&lt;/div&gt;'; return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.innerHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sorted=outings.slice().sort((a,b)=&gt;new Date(b.when)-new Date(a.when));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(const o of sorted){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const p=pitchers.find(x=&gt;x.id===o.pitcherId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const name=p?((p.num!=null&amp;&amp;p.num!==""?"#"+p.num+" ":"")+p.name):"(removed)";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rd=restDays(o.pitches);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let split="";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(o.strikes!=null &amp;&amp; o.pitches&gt;0){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const balls=Math.max(0,o.pitches-o.strikes);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>split=' &amp;middot; '+o.strikes+'K / '+balls+'B ('+Math.round(o.strikes/o.pitches*100)+'%)';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const li=document.createElement("div"); li.className="li";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>li.innerHTML='&lt;div class="tag num"&gt;'+(o.pitches)+'&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+'&lt;div class="main"&gt;&lt;div class="t"&gt;'+escapeHtml(name)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>+(o.reentry?' &lt;span class="badge"&gt;2 app&lt;/span&gt;':'')+'&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+'&lt;div class="d"&gt;'+fmtDateTime(new Date(o.when))+split+'&lt;/div&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+'&lt;div class="p"&gt;'+rd+'&lt;small&gt;day rest&lt;/small&gt;&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>+'&lt;button class="x" data-x="'+o.id+'" aria-label="Delete"&gt;&amp;times;&lt;/button&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>li.querySelector(".x").onclick=()=&gt;{ if(confirm("Delete this outing on every device?")){ deleteDoc(outingDoc(o.id)).then(()=&gt;toast("Outing deleted")).catch(e=&gt;console.error(e)); } };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Live preview in the form ---------- */</p>
+<p class="p1">function updatePreview(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pv=document.getElementById("preview");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pid=document.getElementById("oPitcher").value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pitches=parseInt(document.getElementById("oPitches").value,10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const whenV=document.getElementById("oWhen").value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!pid || !pitches || pitches&lt;=0 || !whenV){ pv.classList.remove("show"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const when=new Date(whenV);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const reentry=document.getElementById("oReentry").checked;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rd=restDays(pitches);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// simulate: existing outings + this one, then status from the moment thrown</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sim=outings.concat([{id:"__sim",pitcherId:pid,pitches,when:when.toISOString(),reentry}]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const realOutings=outings; outings=sim;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s=computeStatus(pid, when);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>outings=realOutings;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let over="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(s.todayTotal&gt;105) over=' &lt;span class="r" style="color:var(--red)"&gt;Over the 105 daily max ('+s.todayTotal+').&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(s.todayTotal===105) over=' &lt;span class="r" style="color:var(--red)"&gt;Hits the 105 daily max.&lt;/span&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const back=s.overall;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bindTxt=s.binding==="appearance"?" (two-appearance rule)":"";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pv.innerHTML='&lt;b&gt;'+pitches+' pitches&lt;/b&gt; &amp;rarr; &lt;span class="r"&gt;'+rd+' day'+(rd===1?"":"s")+' rest&lt;/span&gt;. '</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+'Available again &lt;b&gt;'+fmtDay(back)+'&lt;/b&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+(s.binding==="appearance"?"":' at '+back.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))</p>
+<p class="p1"><span class="Apple-converted-space">    </span>+bindTxt+'.'+over;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pv.classList.add("show");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ---------- Actions ---------- */</p>
+<p class="p1">async function addPitcher(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const name=document.getElementById("newName").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const numV=document.getElementById("newNum").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!name){ toast("Enter a name"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!db){ toast("Not connected yet"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("newName").value=""; document.getElementById("newNum").value="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{ await addDoc(pitchersCol(), { name, num:numV===""?null:parseInt(numV,10) }); toast(name+" added"); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>catch(e){ toast("Could not save"); console.error(e); }</p>
+<p class="p1">}</p>
+<p class="p1">async function loadTeamRoster(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!db){ toast("Not connected yet"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const have=new Set(pitchers.map(p=&gt;p.name.trim().toLowerCase()));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const missing=DEFAULT_ROSTER.filter(n=&gt;!have.has(n.toLowerCase()));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(missing.length===0){ toast("Whole roster already loaded"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const batch=writeBatch(db);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>missing.forEach(n=&gt;batch.set(doc(pitchersCol()), { name:n, num:null }));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>await batch.commit();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>toast("Added "+missing.length+" pitcher"+(missing.length===1?"":"s"));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){ toast("Could not save"); console.error(e); }</p>
+<p class="p1">}</p>
+<p class="p1">async function removePitcher(id){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const p=pitchers.find(x=&gt;x.id===id); if(!p) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const theirs=outings.filter(o=&gt;o.pitcherId===id);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const msg=theirs.length? "Remove "+p.name+" and their "+theirs.length+" logged outing"+(theirs.length===1?"":"s")+" on every device?" : "Remove "+p.name+" on every device?";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!confirm(msg)) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(active &amp;&amp; active.pitcherId===id){ active=null; saveActive(); releaseWake(); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const batch=writeBatch(db);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>theirs.forEach(o=&gt;batch.delete(outingDoc(o.id)));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>batch.delete(pitcherDoc(id));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>await batch.commit();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>toast(p.name+" removed");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){ toast("Could not remove"); console.error(e); }</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("outingForm").addEventListener("submit",e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pid=document.getElementById("oPitcher").value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pitches=parseInt(document.getElementById("oPitches").value,10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const strikesV=document.getElementById("oStrikes").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const whenV=document.getElementById("oWhen").value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!pid){ toast("Pick a pitcher"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!pitches||pitches&lt;=0){ toast("Enter pitch count"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!whenV){ toast("Pick date &amp; time"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let strikes=null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(strikesV!==""){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>strikes=parseInt(strikesV,10);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(isNaN(strikes)||strikes&lt;0){ toast("Strikes must be 0 or more"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(strikes&gt;pitches){ toast("Strikes can't exceed total pitches"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>addDoc(outingsCol(), { pitcherId:pid, pitches, strikes, when:new Date(whenV).toISOString(), reentry:document.getElementById("oReentry").checked })</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.then(()=&gt;toast("Outing saved"))</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.catch(err=&gt;{ toast("Saved offline, will sync"); console.error(err); });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("oPitches").value="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("oStrikes").value="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("oReentry").checked=false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("oWhen").value=toLocalInput(new Date());</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("preview").classList.remove("show");</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("addPitcher").onclick=addPitcher;</p>
+<p class="p1">document.getElementById("loadRoster").onclick=loadTeamRoster;</p>
+<p class="p1">document.getElementById("newName").addEventListener("keydown",e=&gt;{ if(e.key==="Enter"){e.preventDefault();addPitcher();}});</p>
+<p class="p1">["oPitcher","oPitches","oWhen","oReentry"].forEach(id=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(id).addEventListener("input",updatePreview);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// as-of controls</p>
+<p class="p1">const asofInput=document.getElementById("asof");</p>
+<p class="p1">asofInput.addEventListener("input",()=&gt;{ if(asofInput.value){ asOf=new Date(asofInput.value); renderBoard(); }});</p>
+<p class="p1">document.getElementById("nowBtn").onclick=()=&gt;{ asOf=new Date(); asofInput.value=toLocalInput(asOf); renderBoard(); toast("Set to now"); };</p>
+<p class="p2"><br></p>
+<p class="p1">// data buttons</p>
+<p class="p1">document.getElementById("printBtn").onclick=()=&gt;window.print();</p>
+<p class="p1">document.getElementById("exportBtn").onclick=()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const blob=new Blob([JSON.stringify({pitchers,outings,exported:new Date().toISOString()},null,2)],{type:"application/json"});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const a=document.createElement("a"); a.href=URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.download="lumbermen-pitching-"+dateKey(new Date())+".json"; a.click();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;URL.revokeObjectURL(a.href),1000); toast("Exported");</p>
+<p class="p1">};</p>
+<p class="p1">document.getElementById("importBtn").onclick=()=&gt;document.getElementById("importFile").click();</p>
+<p class="p1">document.getElementById("importFile").onchange=e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const f=e.target.files[0]; if(!f) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const r=new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>r.onload=async ()=&gt;{ try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d=JSON.parse(r.result);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!(Array.isArray(d.pitchers)&amp;&amp;Array.isArray(d.outings))){ toast("Not a valid file"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!confirm("Import will replace all pitchers and outings for the whole team on every device. Continue?")) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// delete existing, then add imported (map old pitcher ids -&gt; new ids)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const del=writeBatch(db);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pitchers.forEach(p=&gt;del.delete(pitcherDoc(p.id)));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>outings.forEach(o=&gt;del.delete(outingDoc(o.id)));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>await del.commit();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const add=writeBatch(db); const idMap={};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.pitchers.forEach(p=&gt;{ const ref=doc(pitchersCol()); idMap[p.id]=ref.id; add.set(ref,{name:p.name,num:(p.num??null)}); });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.outings.forEach(o=&gt;{ const ref=doc(outingsCol()); add.set(ref,{ pitcherId:idMap[o.pitcherId]||o.pitcherId,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pitches:o.pitches, strikes:(o.strikes??null), when:o.when, reentry:!!o.reentry }); });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>await add.commit();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>toast("Data imported");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(err){ toast("Could not import"); console.error(err); } };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>r.readAsText(f); e.target.value="";</p>
+<p class="p1">};</p>
+<p class="p1">document.getElementById("clearBtn").onclick=async ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!confirm("Erase ALL pitchers and outings for the whole team on every device? This cannot be undone. Export first if you want a backup.")) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const batch=writeBatch(db);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pitchers.forEach(p=&gt;batch.delete(pitcherDoc(p.id)));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>outings.forEach(o=&gt;batch.delete(outingDoc(o.id)));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>batch.delete(doc(db,"teams",TEAM_ID,"meta","seed"));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>active=null; saveActive(); releaseWake();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>await batch.commit();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>toast("Cleared");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){ toast("Could not clear"); console.error(e); }</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=&gt;t.classList.remove("show"),1900); }</p>
+<p class="p1">function escapeHtml(s){ return String(s).replace(/[&amp;&lt;&gt;"']/g,c=&gt;({"&amp;":"&amp;amp;","&lt;":"&amp;lt;","&gt;":"&amp;gt;",'"':"&amp;quot;","'":"&amp;#39;"}[c])); }</p>
+<p class="p2"><br></p>
+<p class="p1">// init</p>
+<p class="p1">migrateActive();</p>
+<p class="p1">asofInput.value=toLocalInput(asOf);</p>
+<p class="p1">document.getElementById("oWhen").value=toLocalInput(new Date());</p>
+<p class="p1">render(); <span class="Apple-converted-space">                </span>// initial paint (data streams in from Firestore)</p>
+<p class="p1">if(active) requestWake();</p>
+<p class="p1">bootFirebase();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
